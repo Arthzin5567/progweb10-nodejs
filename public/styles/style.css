@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* =============================================
+   BREEZE DARK + ARC DARK THEME
+   Variáveis baseadas nos temas KDE Breeze Dark
+   e GTK Arc Dark
+   ============================================= */
+:root {
+  /* Backgrounds — camadas de profundidade */
+  --bg-base:        #1e2227;  /* fundo da janela (Arc Dark base) */
+  --bg-surface:     #2b303b;  /* painéis e cards */
+  --bg-elevated:    #353a47;  /* elementos elevados, inputs */
+  --bg-hover:       #3d4355;  /* hover state */
+
+  /* Breeze Dark accent blue */
+  --accent:         #3daee9;
+  --accent-dim:     #2980b9;
+  --accent-glow:    rgba(61, 174, 233, 0.15);
+
+  /* Texto */
+  --text-primary:   #eff0f1;
+  --text-secondary: #9aa0aa;
+  --text-disabled:  #5a6070;
+
+  /* Bordas */
+  --border:         #3d4355;
+  --border-focus:   #3daee9;
+  --border-input:   #454c5c;
+
+  /* Semânticas */
+  --green:  #27ae60;
+  --red:    #da4453;
+  --amber:  #f67400;
+
+  /* Tipografia */
+  --font:  'IBM Plex Sans', 'Noto Sans', sans-serif;
+  --mono:  'IBM Plex Mono', 'Fira Code', monospace;
+
+  /* Bordas arredondadas (estilo Breeze: levemente arredondado) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* =============================================
+   RESET E BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font);
+  font-weight: 400;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+/* =============================================
+   LAYOUT PRINCIPAL
+   ============================================= */
+main {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Cabeçalho da "janela" — imita titlebar do Breeze */
+main::before {
+  content: 'Calculadora de Salários';
+  display: block;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 0.6rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+  /* Botões de controle decorativos */
+  background-image:
+    radial-gradient(circle, #da4453 6px, transparent 6px),
+    radial-gradient(circle, #f67400 6px, transparent 6px),
+    radial-gradient(circle, #27ae60 6px, transparent 6px);
+  background-repeat: no-repeat;
+  background-position: right 12px center, right 30px center, right 48px center;
+  background-size: 12px 12px, 12px 12px, 12px 12px;
+}
+
+section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+article {
+  padding: 1.5rem;
+}
+
+article + article {
+  border-top: 1px solid var(--border);
+}
+
+/* =============================================
+   FORMULÁRIO
+   ============================================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+label p {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.35rem;
+}
+
+input[type="number"] {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.6rem 0.875rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+input[type="number"]:hover {
+  border-color: var(--border-focus);
+  background: var(--bg-hover);
+}
+
+input[type="number"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: var(--bg-hover);
+}
+
+input[type="number"]::placeholder {
+  color: var(--text-disabled);
+}
+
+/* =============================================
+   BOTÕES
+   ============================================= */
+button {
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  outline: none;
+  letter-spacing: 0.01em;
+}
+
+/* Botão primário — accent Breeze blue */
+button[type="button"],
+button[type="submit"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d1117;
+  width: 100%;
+}
+
+button[type="button"]:hover,
+button[type="submit"]:hover {
+  background: #50c4f7;
+  border-color: #50c4f7;
+}
+
+button[type="button"]:active,
+button[type="submit"]:active {
+  transform: scale(0.98);
+  background: var(--accent-dim);
+  border-color: var(--accent-dim);
+}
+
+/* Botão secundário (limpar) */
+button.btn-secondary {
+  background: transparent;
+  border-color: var(--border-input);
+  color: var(--text-secondary);
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+button.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+/* =============================================
+   CARD: MAIOR SALÁRIO
+   ============================================= */
+.maior-salario-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.maior-salario-card .label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.maior-salario-card #maiorSalario {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+/* Ícone decorativo */
+.maior-salario-card::before {
+  content: '↑';
+  font-size: 1.25rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* =============================================
+   LISTA DE SALÁRIOS
+   ============================================= */
+.lista-titulo {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Contador de itens */
+.lista-titulo::after {
+  content: attr(data-count);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-family: var(--mono);
+}
+
+#listaValores {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+#listaValores::-webkit-scrollbar {
+  width: 4px;
+}
+
+#listaValores::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#listaValores::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Item da lista */
+.item-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  transition: background 0.12s, border-color 0.12s;
+  animation: slideIn 0.2s ease;
+}
+
+.item-lista:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-focus);
+}
+
+/* Item maior salário — destaque */
+.item-lista.maior {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.item-valor {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.item-lista.maior .item-valor {
+  color: var(--accent);
+}
+
+/* Índice do item */
+.item-index {
+  font-size: 0.7rem;
+  font-family: var(--mono);
+  color: var(--text-disabled);
+}
+
+/* Estado vazio */
+.vazio {
+  text-align: center;
+  color: var(--text-disabled);
+  font-size: 0.875rem;
+  padding: 1.5rem 0;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* =============================================
+   ANIMAÇÕES
+   ============================================= */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================================
+   RESPONSIVO
+   ============================================= */
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  main::before {
+    border-radius: 0;
+  }
+
+  section {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    min-height: 100vh;
+  }
+
+  .maior-salario-card #maiorSalario {
+    font-size: 1.25rem;
+  }
+}

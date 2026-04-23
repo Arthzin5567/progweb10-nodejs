@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body>
+    <main>
+        <section>
+            <article>
+                <form method="GET" id="formulario">
+                    <label for="salario">
+                        <p>Digite seu salário: </p>
+                    </label>
+                    <input type="number" id="salario" name="salario" class="salario" required>
+                    <button type="button" id="btn-adicionar" onclick="adicionarSalario()">Adicionar Salário</button>
+                </form>
+            </article>
+            <article>
+                <p>Maior salário: <strong id="maiorSalario">-</strong></p>
+                <div class="lista-container">
+                    <div class="lista-titulo">Lista dos salários: </div>
+                    <div id="listaValores">
+                        <div class="vazio">Nenhum valor cadastrado</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script src="/scripts/scripts.js"></script>
+</body>
+
+</html>
